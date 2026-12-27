@@ -9,7 +9,28 @@ class Student extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'first_name', 'last_name', 'gender', 'phone', 'email',
-        'address', 'department', 'admission_date',
+        'first_name',
+        'last_name',
+        'gender',
+        'phone',
+        'email',
+        'address',
+        'department',
+        'admission_date',
     ];
+
+    public function guardians()
+    {
+        return $this->hasMany(Guardian::class);
+    }
+
+    public function emergencyContacts()
+    {
+        return $this->hasMany(EmergencyContact::class);
+    }
+
+    public function documents()
+    {
+        return $this->hasMany(Document::class);
+    }
 }
