@@ -72,6 +72,54 @@
         <p>No document uploaded</p>
     @endforelse
 
+        <h3>Enrollment (Add / Drop Course)</h3>
+
+    @if (session('success'))
+        <p>{{ session('success') }}</p>
+    @endif
+
+    <form action="{{ route('students.enrollments.store', $student) }}" method="POST">
+        @csrf
+
+        <select name="semester_id" required>
+            <option value="">Select Semester</option>
+            @foreach ($semesters as $semester)
+                <option value="{{ $semester->id }}">{{ $semester->semester_name }}</option>
+            @endforeach
+        </select>
+
+        <select name="course_id" required>
+            <option value="">Select Course</option>
+            @foreach ($courses as $course)
+                <option value="{{ $course->id }}">{{ $course->course_code }} - {{ $course->course_name }}</option>
+            @endforeach
+        </select>
+
+        <button type="submit">Add Course</button>
+    </form>
+
+    <table border="1" cellpadding="5">
+        <tr><th>Semester</th><th>Course</th><th>Status</th><th>Action</th></tr>
+        @forelse ($student->enrollments as $enrollment)
+            <tr>
+                <td>{{ $enrollment->semester->semester_name }}</td>
+                <td>{{ $enrollment->course->course_code }} - {{ $enrollment->course->course_name }}</td>
+                <td>{{ $enrollment->status }}</td>
+                <td>
+                    @if ($enrollment->status === 'enrolled')
+                        <form action="{{ route('enrollments.drop', $enrollment) }}" method="POST">
+                            @csrf
+                            @method('PATCH')
+                            <button type="submit" onclick="return confirm('Drop this?')">Drop</button>
+                        </form>
+                    @endif
+                </td>
+            </tr>
+        @empty
+            <tr><td colspan="4">No course enrolled.</td></tr>
+        @endforelse
+    </table>
+
     <a href="{{ route('students.index') }}">Back</a>
 </body>
 </html>

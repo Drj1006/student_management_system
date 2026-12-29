@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use App\Models\Semester;
+use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -50,12 +52,20 @@ class StudentController extends Controller
 
     public function show(Student $student)
     {
-        return view('students.show', compact('student'));
+        $enrollments = $student->enrollments()
+            ->with('semester', 'course')
+            ->where('status', 'enrolled')
+            ->get();
+
+        return view('students.show', compact('student', 'enrollments'));
     }
 
     public function edit(Student $student)
     {
-        return view('students.edit', compact('student'));
+        $student->load('enrollments.semester', 'enrollments.course');
+        $semesters = Semester::orderByDesc('start_date')->get();
+        $courses = Course::orderBy('course_code')->get();
+        return view('students.edit', compact('student', 'semesters', 'courses'));
     }
 
     public function update(Request $request, Student $student)

@@ -33,4 +33,9 @@ class Student extends Model
     {
         return $this->hasMany(Document::class);
     }
+
+    public function enrollments()
+    {
+        return $this->hasMany(Enrollment::class);
+    }
 }

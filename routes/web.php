@@ -4,6 +4,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\GuardianController;
 use App\Http\Controllers\EmergencyContactController; 
+use App\Http\Controllers\DocumentController; 
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\SemesterController;
+use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\ResultController;
 
 
 /*
@@ -30,7 +36,20 @@ Route::delete('guardians/{guardian}', [GuardianController::class, 'destroy'])->n
 Route::post('students/{student}/emergency-contacts', [EmergencyContactController::class, 'store'])->name('students.emergency-contacts.store');
 Route::delete('emergency-contacts/{emergencyContact}', [EmergencyContactController::class, 'destroy'])->name('emergency-contacts.destroy');
 
-use App\Http\Controllers\DocumentController; // upore
 
 Route::get('documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
 Route::delete('documents/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
+
+Route::resource('courses', CourseController::class)->except('show');
+
+Route::resource('semesters', SemesterController::class)->except('show');
+
+Route::post('students/{student}/enrollments', [EnrollmentController::class, 'store'])->name('students.enrollments.store');
+Route::patch('enrollments/{enrollment}/drop', [EnrollmentController::class, 'drop'])->name('enrollments.drop');
+
+Route::get('attendances/create', [AttendanceController::class, 'create'])->name('attendances.create');
+Route::post('attendances', [AttendanceController::class, 'store'])->name('attendances.store');
+Route::get('attendances/report', [AttendanceController::class, 'report'])->name('attendances.report');
+
+Route::get('results/create', [ResultController::class, 'create'])->name('results.create');
+Route::post('results', [ResultController::class, 'store'])->name('results.store');
