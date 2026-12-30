@@ -19,4 +19,9 @@ class Semester extends Model
         'start_date' => 'date',
         'end_date'   => 'date',
     ];
+
+    public function fees()
+    {
+        return $this->hasMany(Fee::class);
+    }
 }

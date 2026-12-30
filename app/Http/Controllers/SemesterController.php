@@ -43,6 +43,10 @@ class SemesterController extends Controller
             return back()->with('error', 'This semester has enrollments and cannot be deleted.');
         }
 
+        if ($semester->fees()->exists()) {
+            return back()->with('error', 'This semester has fee records and cannot be deleted.');
+        }
+
         $semester->delete();
         return redirect()->route('semesters.index')->with('success', 'Semester deleted.');
     }

@@ -10,6 +10,9 @@ use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\ResultController;
+use App\Http\Controllers\FeeController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\AdminDashboardController;
 
 
 /*
@@ -53,3 +56,12 @@ Route::get('attendances/report', [AttendanceController::class, 'report'])->name(
 
 Route::get('results/create', [ResultController::class, 'create'])->name('results.create');
 Route::post('results', [ResultController::class, 'store'])->name('results.store');
+
+Route::get('fees/create', [FeeController::class, 'create'])->name('fees.create');
+Route::post('fees', [FeeController::class, 'store'])->name('fees.store');
+
+Route::get('students/{student:student_code}/dashboard', [DashboardController::class, 'student'])
+    ->name('students.dashboard');
+
+Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
+    ->name('admin.dashboard');
