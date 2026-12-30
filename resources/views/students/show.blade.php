@@ -494,9 +494,7 @@
 
 
         {{-- Footer --}}
-        <footer class="mt-8 text-center text-xs text-slate-400">
-            Student Management System
-        </footer>
+       
 
     </div>
 
