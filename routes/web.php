@@ -13,6 +13,8 @@ use App\Http\Controllers\ResultController;
 use App\Http\Controllers\FeeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AuthController;
+
 
 
 /*
@@ -29,6 +31,16 @@ use App\Http\Controllers\AdminDashboardController;
 Route::get('/index', function () {
     return view('welcome');
 });
+
+Route::get('/login', function () {
+    return view('auth.login');
+})->name('login');
+
+Route::post('/login', [AuthController::class, 'login'])
+    ->name('login.submit');
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->name('logout');
 
 Route::resource('students', StudentController::class);
 
