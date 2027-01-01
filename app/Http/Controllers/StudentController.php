@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use App\Models\User;
 use App\Models\Semester;
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 
 class StudentController extends Controller
@@ -43,11 +45,28 @@ class StudentController extends Controller
         }
         $student->save();
 
+        // Check if this email already exists in users table
+$request->validate([
+    'email' => 'unique:users,email',
+]);
+
+// Generate a random temporary password
+$tempPassword = Str::random(10);
+
+// Create login account for the student
+User::create([
+    'name' => $student->first_name . ' ' . $student->last_name,
+    'email' => $student->email,
+    'password' => $tempPassword,
+    'role' => 'student',
+]);
+
         $student->guardians()->create($data['guardian']);
         $student->emergencyContacts()->create($data['contact']);
         $this->saveDocument($request, $student);
 
-        return redirect()->route('students.show', $student);
+        return redirect()->route('students.show', $student)
+    ->with('temp_password', $tempPassword);
     }
 
     public function show(Student $student)

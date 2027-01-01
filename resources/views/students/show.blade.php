@@ -118,6 +118,37 @@
 
                 </div>
 
+                @if (session('temp_password'))
+    <div class="mt-6 rounded-xl border border-green-200 bg-green-50 p-5">
+
+        <h3 class="text-lg font-semibold text-green-800">
+            Student Login Credentials
+        </h3>
+
+        <p class="mt-1 text-sm text-green-700">
+            Please share these login details with the student.
+        </p>
+
+        <div class="mt-4 space-y-3">
+
+            <div>
+                <p class="text-xs font-medium text-slate-500">Login Email</p>
+                <p class="font-medium text-slate-800">
+                    {{ $student->email }}
+                </p>
+            </div>
+
+            <div>
+                <p class="text-xs font-medium text-slate-500">Temporary Password</p>
+                <p class="font-semibold text-slate-800">
+                    {{ session('temp_password') }}
+                </p>
+            </div>
+
+        </div>
+    </div>
+@endif
+
             </div>
 
         </div>
