@@ -113,58 +113,82 @@
                     </div>
 
                     <!-- Login Form: Frontend Only -->
-                    <form>
 
-                        <div class="mb-6">
-                            <label class="block text-sm font-semibold text-slate-700 mb-2">
-                                Email Address
-                            </label>
+      
+<!-- Login Form -->
 
-                            <input
-                                type="email"
-                                placeholder="Enter your email address"
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-200 outline-none focus:border-red-500 focus:ring-4 focus:ring-red-50 transition"
-                            >
-                        </div>
+@if (session('error'))
+    <p class="text-red-500 mb-4">
+        {{ session('error') }}
+    </p>
+@endif
 
-                        <div class="mb-5">
-                            <div class="flex justify-between items-center mb-2">
-                                <label class="text-sm font-semibold text-slate-700">
-                                    Password
-                                </label>
+@if ($errors->any())
+    @foreach ($errors->all() as $error)
+        <p class="text-red-500 mb-2">{{ $error }}</p>
+    @endforeach
+@endif
 
-                                <a href="#" class="text-sm text-red-600 hover:text-red-700 font-medium">
-                                    Forgot Password?
-                                </a>
-                            </div>
+<form action="{{ route('login.submit') }}" method="POST">
+    @csrf
 
-                            <input
-                                type="password"
-                                placeholder="Enter your password"
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-200 outline-none focus:border-red-500 focus:ring-4 focus:ring-red-50 transition"
-                            >
-                        </div>
+    <div class="mb-6">
+        <label class="block text-sm font-semibold text-slate-700 mb-2">
+            Email Address
+        </label>
 
-                        <div class="flex items-center mb-8">
-                            <input
-                                type="checkbox"
-                                id="remember"
-                                class="w-4 h-4 accent-red-600"
-                            >
+        <input
+            type="email"
+            name="email"
+            value="{{ old('email') }}"
+            placeholder="Enter your email address"
+            required
+            class="w-full px-4 py-3.5 rounded-xl border border-slate-200 outline-none focus:border-red-500 focus:ring-4 focus:ring-red-50 transition"
+        >
+    </div>
 
-                            <label for="remember" class="ml-2 text-sm text-slate-600">
-                                Remember me
-                            </label>
-                        </div>
+    <div class="mb-5">
+        <div class="flex justify-between items-center mb-2">
+            <label class="text-sm font-semibold text-slate-700">
+                Password
+            </label>
 
-                        <button
-                            type="button"
-                            class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3.5 rounded-xl transition shadow-lg shadow-red-100"
-                        >
-                            Sign In
-                        </button>
+            <a href="#" class="text-sm text-red-600 hover:text-red-700 font-medium">
+                Forgot Password?
+            </a>
+        </div>
 
-                    </form>
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            class="w-full px-4 py-3.5 rounded-xl border border-slate-200 outline-none focus:border-red-500 focus:ring-4 focus:ring-red-50 transition"
+        >
+    </div>
+
+    <div class="flex items-center mb-8">
+        <input
+            type="checkbox"
+            id="remember"
+            name="remember"
+            class="w-4 h-4 accent-red-600"
+        >
+
+        <label for="remember" class="ml-2 text-sm text-slate-600">
+            Remember me
+        </label>
+    </div>
+
+    <button
+        type="submit"
+        class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3.5 rounded-xl transition shadow-lg shadow-red-100"
+    >
+        Sign In
+    </button>
+
+</form>
+
 
                     <div class="mt-8 text-center">
                         <p class="text-sm text-slate-500">

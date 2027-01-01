@@ -33,7 +33,7 @@ Route::get('/index', function () {
 });
 
 Route::get('/login', function () {
-    return view('auth.login');
+    return view('welcome');
 })->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
