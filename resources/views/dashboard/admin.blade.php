@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,271 +8,513 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-slate-50 min-h-screen text-slate-800">
+<body class="bg-[#FFF9F4] min-h-screen text-[#39312D]">
 
-    <div class="min-h-screen flex">
+<div class="min-h-screen flex">
 
-        <!-- Sidebar -->
-        <aside class="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-[#F1E5DA] hidden md:flex flex-col shrink-0">
 
-            <div class="px-6 py-7 border-b border-slate-100">
-                <h1 class="text-xl font-bold text-indigo-700">
-                    Student Portal
-                </h1>
-                <p class="text-xs text-slate-500 mt-1">
-                    Management System
-                </p>
-            </div>
-
-            <nav class="flex-1 px-4 py-6 space-y-2">
-
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider px-3 mb-3">
-                    Main Menu
-                </p>
-
-                <a href="{{ route('admin.dashboard') }}"
-                   class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-50 text-indigo-700 font-medium">
-                    <span>▦</span>
-                    Dashboard
-                </a>
-
-                <a href="{{ route('students.index') }}"
-                   class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-indigo-700 transition">
-                    <span>♙</span>
-                    Student Management
-                </a>
-
-                <a href="{{ route('courses.index') }}"
-                   class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-indigo-700 transition">
-                    <span>▤</span>
-                    Course Management
-                </a>
-
-                <a href="{{ route('semesters.index') }}"
-                   class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-indigo-700 transition">
-                    <span>▣</span>
-                    Semester Management
-                </a>
-
-                <a href="{{ route('students.index') }}"
-                   class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-indigo-700 transition">
-                    <span>⇄</span>
-                    Enrollment Management
-                </a>
-
-                <a href="{{ route('attendances.create') }}"
-                   class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-indigo-700 transition">
-                    <span>✓</span>
-                    Attendance Management
-                </a>
-
-                <a href="{{ route('results.create') }}"
-                   class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-indigo-700 transition">
-                    <span>▥</span>
-                    Result Management
-                </a>
-
-                <a href="{{ route('fees.create') }}"
-                   class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-indigo-700 transition">
-                    <span>৳</span>
-                    Fee Management
-                </a>
-
-            </nav>
-
-            <div class="p-5 border-t border-slate-100">
-                <p class="text-xs text-slate-400">
-                    Student Management System
-                </p>
-            </div>
-
-        </aside>
-
-
-        <!-- Main Content -->
-        <main class="flex-1">
-
-            <!-- Topbar -->
-            <header class="bg-white border-b border-slate-200 px-6 md:px-10 py-5 flex justify-between items-center">
-
-                <div>
-                    <h2 class="text-lg font-semibold text-slate-800">
-                        Admin Dashboard
-                    </h2>
-                    <p class="text-sm text-slate-500 mt-1">
-                        Welcome to your management portal.
-                    </p>
+        <!-- Logo -->
+        <div class="px-7 py-7 border-b border-[#F5ECE5]">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#EFA66F] rounded-xl flex items-center justify-center text-white text-xl font-bold">
+                    S
                 </div>
 
+                <div>
+                    <h1 class="text-lg font-bold text-[#49362B]">
+                        Student Portal
+                    </h1>
+                    <p class="text-[11px] text-[#A18C7D] tracking-wide">
+                        MANAGEMENT SYSTEM
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-4 py-7 space-y-2">
+
+            <p class="text-[10px] font-bold text-[#B4A397] uppercase tracking-[2px] px-4 mb-4">
+                Main Menu
+            </p>
+
+            <a href="{{ route('admin.dashboard') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#FFF0E3] text-[#D47B39] font-semibold">
+                <span class="text-lg">▦</span>
+                <span class="text-sm">Overview</span>
+            </a>
+
+            <a href="{{ route('students.index') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#786A61] hover:bg-[#FFF6EF] hover:text-[#D47B39] transition">
+                <span class="text-lg">♙</span>
+                <span class="text-sm">Student Management</span>
+            </a>
+
+            <a href="{{ route('courses.index') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#786A61] hover:bg-[#FFF6EF] hover:text-[#D47B39] transition">
+                <span class="text-lg">▤</span>
+                <span class="text-sm">Course Management</span>
+            </a>
+
+            <a href="{{ route('semesters.index') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#786A61] hover:bg-[#FFF6EF] hover:text-[#D47B39] transition">
+                <span class="text-lg">▣</span>
+                <span class="text-sm">Semester Management</span>
+            </a>
+
+            <a href="{{ route('students.index') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#786A61] hover:bg-[#FFF6EF] hover:text-[#D47B39] transition">
+                <span class="text-lg">⇄</span>
+                <span class="text-sm">Enrollment</span>
+            </a>
+
+            <a href="{{ route('attendances.create') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#786A61] hover:bg-[#FFF6EF] hover:text-[#D47B39] transition">
+                <span class="text-lg">✓</span>
+                <span class="text-sm">Attendance</span>
+            </a>
+
+            <a href="{{ route('results.create') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#786A61] hover:bg-[#FFF6EF] hover:text-[#D47B39] transition">
+                <span class="text-lg">▥</span>
+                <span class="text-sm">Result Management</span>
+            </a>
+
+            <a href="{{ route('fees.create') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#786A61] hover:bg-[#FFF6EF] hover:text-[#D47B39] transition">
+                <span class="text-lg">৳</span>
+                <span class="text-sm">Fee Management</span>
+            </a>
+
+            <div class="pt-7">
+                <p class="text-[10px] font-bold text-[#B4A397] uppercase tracking-[2px] px-4 mb-4">
+                    Account
+                </p>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#786A61] hover:bg-red-50 hover:text-red-600 transition text-left">
+                        <span class="text-lg">↪</span>
+                        <span class="text-sm">Logout</span>
+                    </button>
+                </form>
+            </div>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-5">
+            <div class="bg-[#FFF6EF] rounded-xl p-4">
+                <p class="text-xs font-semibold text-[#A66A40]">
+                    Student Portal
+                </p>
+                <p class="text-[11px] text-[#A18C7D] mt-1">
+                    Academic Administration
+                </p>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0">
+
+        <!-- Topbar -->
+        <header class="bg-white border-b border-[#F1E5DA] px-6 md:px-10 py-5 flex justify-between items-center">
+
+            <div>
+                <p class="text-xs text-[#A18C7D]">
+                    Pages / Overview
+                </p>
+                <h2 class="text-xl font-bold text-[#49362B] mt-1">
+                    Admin Dashboard
+                </h2>
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <button type="button"
+                    class="w-10 h-10 rounded-xl border border-[#F1E5DA] text-[#A16E4D] hover:bg-[#FFF6EF]">
+                    ♧
+                </button>
+
+                <div class="h-9 w-px bg-[#F1E5DA]"></div>
+
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-semibold">
-                        A
+                    <div class="w-10 h-10 rounded-full bg-[#FCE3CF] text-[#C27642] flex items-center justify-center font-bold">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                     </div>
 
                     <div class="hidden sm:block">
-                        <p class="text-sm font-semibold text-slate-800">Administrator</p>
-                        <p class="text-xs text-slate-500">Admin</p>
+                        <p class="text-sm font-semibold text-[#49362B]">
+                            {{ auth()->user()->name }}
+                        </p>
+                        <p class="text-xs text-[#A18C7D]">
+                            Administrator
+                        </p>
                     </div>
                 </div>
 
-            </header>
+            </div>
+
+        </header>
 
 
-            <!-- Dashboard Content -->
-            <section class="p-6 md:p-10">
+        <!-- Dashboard Body -->
+        <section class="p-6 md:p-10">
 
-                <div class="mb-8">
-                    <h1 class="text-2xl font-bold text-slate-800">
-                        Welcome, Admin
-                    </h1>
-                    <p class="text-sm text-slate-500 mt-2">
-                        Manage students and academic activities from one place.
+            <!-- Welcome -->
+            <div class="mb-9">
+                <p class="text-sm font-medium text-[#D58B55]">
+                    WELCOME BACK
+                </p>
+
+                <h1 class="text-3xl font-bold text-[#49362B] mt-2">
+                    Hello, {{ auth()->user()->name }}!
+                </h1>
+
+                <p class="text-sm text-[#99877A] mt-2">
+                    Here's what's happening with your institution today.
+                </p>
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="mb-9">
+
+                <div class="flex justify-between items-center mb-5">
+                    <div>
+                        <h2 class="text-lg font-bold text-[#49362B]">
+                            Overview Statistics
+                        </h2>
+                        <p class="text-xs text-[#A18C7D] mt-1">
+                            A quick summary of your academic records.
+                        </p>
+                    </div>
+
+                    <span class="text-xs text-[#A18C7D]">
+                        Academic Overview
+                    </span>
+                </div>
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+                    <!-- Students -->
+                    <div class="bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:shadow-md transition">
+                        <div class="flex justify-between items-center">
+                            <div class="w-11 h-11 rounded-xl bg-[#FFF0E3] text-[#D8894E] flex items-center justify-center text-xl">
+                                ♙
+                            </div>
+                            <span class="text-xs text-[#B29C8C]">01</span>
+                        </div>
+
+                        <p class="text-sm text-[#9A8779] mt-5">
+                            Total Students
+                        </p>
+
+                        <h3 class="text-3xl font-bold text-[#49362B] mt-1">
+                            {{ \App\Models\Student::count() }}
+                        </h3>
+
+                        <p class="text-xs text-[#B29C8C] mt-2">
+                            Registered students
+                        </p>
+                    </div>
+
+
+                    <!-- Courses -->
+                    <div class="bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:shadow-md transition">
+                        <div class="flex justify-between items-center">
+                            <div class="w-11 h-11 rounded-xl bg-[#FDF2DF] text-[#C99A43] flex items-center justify-center text-xl">
+                                ▤
+                            </div>
+                            <span class="text-xs text-[#B29C8C]">02</span>
+                        </div>
+
+                        <p class="text-sm text-[#9A8779] mt-5">
+                            Total Courses
+                        </p>
+
+                        <h3 class="text-3xl font-bold text-[#49362B] mt-1">
+                            {{ \App\Models\Course::count() }}
+                        </h3>
+
+                        <p class="text-xs text-[#B29C8C] mt-2">
+                            Available courses
+                        </p>
+                    </div>
+
+
+                    <!-- Semesters -->
+                    <div class="bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:shadow-md transition">
+                        <div class="flex justify-between items-center">
+                            <div class="w-11 h-11 rounded-xl bg-[#FCEDE7] text-[#CD8066] flex items-center justify-center text-xl">
+                                ▣
+                            </div>
+                            <span class="text-xs text-[#B29C8C]">03</span>
+                        </div>
+
+                        <p class="text-sm text-[#9A8779] mt-5">
+                            Total Semesters
+                        </p>
+
+                        <h3 class="text-3xl font-bold text-[#49362B] mt-1">
+                            {{ \App\Models\Semester::count() }}
+                        </h3>
+
+                        <p class="text-xs text-[#B29C8C] mt-2">
+                            Academic semesters
+                        </p>
+                    </div>
+
+
+                    <!-- Attendance -->
+                    <div class="bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:shadow-md transition">
+                        <div class="flex justify-between items-center">
+                            <div class="w-11 h-11 rounded-xl bg-[#F1F1E5] text-[#8C9562] flex items-center justify-center text-xl">
+                                ✓
+                            </div>
+                            <span class="text-xs text-[#B29C8C]">04</span>
+                        </div>
+
+                        <p class="text-sm text-[#9A8779] mt-5">
+                            Attendance Records
+                        </p>
+
+                        <h3 class="text-3xl font-bold text-[#49362B] mt-1">
+                            {{ \App\Models\Attendance::count() }}
+                        </h3>
+
+                        <p class="text-xs text-[#B29C8C] mt-2">
+                            Recorded attendance entries
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Quick Access -->
+            <div class="mb-9">
+
+                <div class="mb-5">
+                    <h2 class="text-lg font-bold text-[#49362B]">
+                        Management Overview
+                    </h2>
+                    <p class="text-xs text-[#A18C7D] mt-1">
+                        Access your administrative modules quickly.
                     </p>
                 </div>
 
 
-                <!-- Management Cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
 
                     <!-- Students -->
                     <a href="{{ route('students.index') }}"
-                       class="bg-white border border-slate-200 rounded-xl p-6 hover:border-indigo-300 hover:shadow-md transition">
+                       class="group bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:border-[#E8B184] hover:shadow-md transition">
 
-                        <div class="w-11 h-11 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl mb-5">
-                            ♙
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-xl bg-[#FFF0E3] text-[#D8894E] flex items-center justify-center text-2xl">
+                                ♙
+                            </div>
+                            <span class="text-[#C4A58D] group-hover:text-[#D8894E] transition">↗</span>
                         </div>
 
-                        <h3 class="font-semibold text-slate-800">
+                        <h3 class="font-bold text-[#49362B] mt-5">
                             Student Management
                         </h3>
 
-                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                        <p class="text-sm text-[#99877A] mt-2 leading-relaxed">
                             Manage student admission, profiles and personal information.
                         </p>
-
                     </a>
 
 
                     <!-- Courses -->
                     <a href="{{ route('courses.index') }}"
-                       class="bg-white border border-slate-200 rounded-xl p-6 hover:border-indigo-300 hover:shadow-md transition">
+                       class="group bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:border-[#E8B184] hover:shadow-md transition">
 
-                        <div class="w-11 h-11 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-5">
-                            ▤
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-xl bg-[#FDF2DF] text-[#C99A43] flex items-center justify-center text-2xl">
+                                ▤
+                            </div>
+                            <span class="text-[#C4A58D] group-hover:text-[#D8894E] transition">↗</span>
                         </div>
 
-                        <h3 class="font-semibold text-slate-800">
+                        <h3 class="font-bold text-[#49362B] mt-5">
                             Course Management
                         </h3>
 
-                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                        <p class="text-sm text-[#99877A] mt-2 leading-relaxed">
                             Create, update and manage academic courses.
                         </p>
-
                     </a>
 
 
                     <!-- Semesters -->
                     <a href="{{ route('semesters.index') }}"
-                       class="bg-white border border-slate-200 rounded-xl p-6 hover:border-indigo-300 hover:shadow-md transition">
+                       class="group bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:border-[#E8B184] hover:shadow-md transition">
 
-                        <div class="w-11 h-11 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-5">
-                            ▣
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-xl bg-[#FCEDE7] text-[#CD8066] flex items-center justify-center text-2xl">
+                                ▣
+                            </div>
+                            <span class="text-[#C4A58D] group-hover:text-[#D8894E] transition">↗</span>
                         </div>
 
-                        <h3 class="font-semibold text-slate-800">
+                        <h3 class="font-bold text-[#49362B] mt-5">
                             Semester Management
                         </h3>
 
-                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                        <p class="text-sm text-[#99877A] mt-2 leading-relaxed">
                             Organize academic semesters and registration periods.
                         </p>
-
                     </a>
 
 
                     <!-- Enrollment -->
                     <a href="{{ route('students.index') }}"
-                       class="bg-white border border-slate-200 rounded-xl p-6 hover:border-indigo-300 hover:shadow-md transition">
+                       class="group bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:border-[#E8B184] hover:shadow-md transition">
 
-                        <div class="w-11 h-11 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center text-xl mb-5">
-                            ⇄
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-xl bg-[#EDF3F4] text-[#648E96] flex items-center justify-center text-2xl">
+                                ⇄
+                            </div>
+                            <span class="text-[#C4A58D] group-hover:text-[#D8894E] transition">↗</span>
                         </div>
 
-                        <h3 class="font-semibold text-slate-800">
+                        <h3 class="font-bold text-[#49362B] mt-5">
                             Enrollment Management
                         </h3>
 
-                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                        <p class="text-sm text-[#99877A] mt-2 leading-relaxed">
                             Manage semester and course enrollment records.
                         </p>
-
                     </a>
 
 
                     <!-- Attendance -->
                     <a href="{{ route('attendances.create') }}"
-                       class="bg-white border border-slate-200 rounded-xl p-6 hover:border-indigo-300 hover:shadow-md transition">
+                       class="group bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:border-[#E8B184] hover:shadow-md transition">
 
-                        <div class="w-11 h-11 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-5">
-                            ✓
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-xl bg-[#F1F1E5] text-[#8C9562] flex items-center justify-center text-2xl">
+                                ✓
+                            </div>
+                            <span class="text-[#C4A58D] group-hover:text-[#D8894E] transition">↗</span>
                         </div>
 
-                        <h3 class="font-semibold text-slate-800">
+                        <h3 class="font-bold text-[#49362B] mt-5">
                             Attendance Management
                         </h3>
 
-                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
-                            Record daily attendance and monitor attendance reports.
+                        <p class="text-sm text-[#99877A] mt-2 leading-relaxed">
+                            Record daily attendance and monitor student attendance.
                         </p>
-
                     </a>
 
 
                     <!-- Results -->
                     <a href="{{ route('results.create') }}"
-                       class="bg-white border border-slate-200 rounded-xl p-6 hover:border-indigo-300 hover:shadow-md transition">
+                       class="group bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:border-[#E8B184] hover:shadow-md transition">
 
-                        <div class="w-11 h-11 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center text-xl mb-5">
-                            ▥
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-xl bg-[#F1EBF7] text-[#9273AD] flex items-center justify-center text-2xl">
+                                ▥
+                            </div>
+                            <span class="text-[#C4A58D] group-hover:text-[#D8894E] transition">↗</span>
                         </div>
 
-                        <h3 class="font-semibold text-slate-800">
+                        <h3 class="font-bold text-[#49362B] mt-5">
                             Result Management
                         </h3>
 
-                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                        <p class="text-sm text-[#99877A] mt-2 leading-relaxed">
                             Manage student marks and academic results.
                         </p>
-
                     </a>
 
 
                     <!-- Fees -->
                     <a href="{{ route('fees.create') }}"
-                       class="bg-white border border-slate-200 rounded-xl p-6 hover:border-indigo-300 hover:shadow-md transition">
+                       class="group bg-white border border-[#F1E5DA] rounded-2xl p-6 hover:border-[#E8B184] hover:shadow-md transition">
 
-                        <div class="w-11 h-11 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-xl mb-5">
-                            ৳
+                        <div class="flex justify-between items-start">
+                            <div class="w-12 h-12 rounded-xl bg-[#FCEDE7] text-[#C77A4C] flex items-center justify-center text-2xl">
+                                ৳
+                            </div>
+                            <span class="text-[#C4A58D] group-hover:text-[#D8894E] transition">↗</span>
                         </div>
 
-                        <h3 class="font-semibold text-slate-800">
+                        <h3 class="font-bold text-[#49362B] mt-5">
                             Fee Management
                         </h3>
 
-                        <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                        <p class="text-sm text-[#99877A] mt-2 leading-relaxed">
                             Track student payments and outstanding fees.
                         </p>
-
                     </a>
 
                 </div>
+            </div>
 
-            </section>
 
-        </main>
+            <!-- Bottom Information -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 
-    </div>
+                <div class="bg-white border border-[#F1E5DA] rounded-2xl p-6">
+                    <h3 class="font-bold text-[#49362B]">
+                        Academic Administration
+                    </h3>
+
+                    <p class="text-sm text-[#99877A] leading-relaxed mt-3">
+                        Keep your institution organized by managing student records,
+                        courses, semesters, attendance, results and fee information
+                        from a centralized dashboard.
+                    </p>
+
+                    <div class="mt-5 pt-4 border-t border-[#F5ECE5] flex items-center justify-between">
+                        <span class="text-xs text-[#A18C7D]">
+                            Student Management System
+                        </span>
+                        <span class="text-xs font-semibold text-[#D8894E]">
+                            Admin Panel
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="bg-[#F7E5D6] rounded-2xl p-6">
+                    <p class="text-xs font-semibold text-[#B8794F] uppercase tracking-wider">
+                        Administration Note
+                    </p>
+
+                    <h3 class="text-xl font-bold text-[#63432F] mt-3">
+                        Everything in one place.
+                    </h3>
+
+                    <p class="text-sm text-[#936F56] mt-2 leading-relaxed">
+                        Your central workspace for maintaining academic records
+                        and monitoring institutional activities.
+                    </p>
+
+                    <div class="mt-5 text-3xl text-[#C58C63]">
+                        ✦
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
 
 </body>
 </html>
